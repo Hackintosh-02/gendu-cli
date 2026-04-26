@@ -1,4 +1,6 @@
+#!/usr/bin/env bun
 import Anthropic from "@anthropic-ai/sdk"
+import chalk from "chalk"
 
 type Role = "user" | "assistant"
 
@@ -35,13 +37,13 @@ async function chat(history: Message[]): Promise<string> {
 }
 
 async function main() {
-  console.log("Welcome to Gendu 🤖  (type 'exit' to quit)\n")
+  console.log(chalk.magenta.bold("Welcome to Gendu 🤖  (type 'exit' to quit)\n"))
 
   while (true) {
-    const input = await ask("> ")
+    const input = await ask(chalk.cyan("> "))
 
     if (input.toLowerCase() === "exit") {
-      console.log("Goodbye! 👋")
+      console.log(chalk.yellow("\nGoodbye! 👋\n"))
       process.exit(0)
     }
 
@@ -51,7 +53,7 @@ async function main() {
 
     history.push({ role: "assistant", content: reply })
 
-    console.log("\nGendu:", reply, "\n")
+    console.log("\n" + chalk.magenta.bold("Gendu: ") + chalk.white(reply) + "\n")
   }
 }
 
